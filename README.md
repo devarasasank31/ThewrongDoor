@@ -217,8 +217,9 @@ npm run test
 
 ## Project status
 
-See [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) for the commit log, hashes and
-verification record.
+Complete: 15+ Conventional Commits pushed to
+[`main`](https://github.com/devarasasank31/ThewrongDoor/commits/main), with
+`lint`, `test` and `build` all green.
 
 ## License
 
