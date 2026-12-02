@@ -3,7 +3,8 @@
 > *Two doors. One is fine. The other is a conversation with a lawyer.*
 > A darkly funny, choice-based survival game that runs entirely in your browser.
 
-**Live repo:** https://github.com/devarasasank31/ThewrongDoor
+**Live game:** https://devarasasank31.github.io/ThewrongDoor/
+**Source:** https://github.com/devarasasank31/ThewrongDoor
 
 ---
 
@@ -181,8 +182,9 @@ vercel --prod
 ### GitHub Pages
 
 `.github/workflows/deploy.yml` lints, tests, builds and publishes `dist/` on
-every push to `main`. Enable **Settings → Pages → Source: GitHub Actions** and
-the game goes live at `https://<user>.github.io/ThewrongDoor/`.
+every push to `main`. GitHub Pages is enabled with **Settings → Pages → Source:
+GitHub Actions**, and the game goes live at
+`https://devarasasank31.github.io/ThewrongDoor/`.
 
 ### Anywhere else
 
