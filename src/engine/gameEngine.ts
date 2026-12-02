@@ -175,7 +175,7 @@ export function chooseDoor(
     side,
     outcome,
     scoreDelta,
-    lifeDelta: eliminated && secondChanceUsed ? 0 : outcome.lifeDelta,
+    lifeDelta: secondChanceUsed ? 0 : outcome.lifeDelta,
     secondChanceUsed,
     streakAfter: nextStreak,
   };

@@ -73,10 +73,12 @@ const legendary = (
   });
 
 /**
- * 54 hand-written scenarios. The "good" side is deliberately scrambled so no
- * door position is ever reliably safer than the other.
+ * 55 hand-written scenarios. They are authored with the punchier outcome on
+ * the left purely for readability, so a deterministic balance pass below
+ * mirrors alternate entries. Without it the left door would be the safe pick
+ * roughly every single round.
  */
-export const SCENARIOS: Scenario[] = [
+const SCENARIOS_RAW: Scenario[] = [
   {
     id: 'sc-001',
     title: 'The Job Interview',
@@ -1245,6 +1247,28 @@ export const SCENARIOS: Scenario[] = [
     hint: 'One of these doors was built before the concept of floors.',
   },
 ];
+
+/** Mirrors a scenario so its door copy stays attached to its own outcome. */
+function mirror(scenario: Scenario): Scenario {
+  return {
+    ...scenario,
+    leftDoor: scenario.rightDoor,
+    rightDoor: scenario.leftDoor,
+    left: scenario.right,
+    right: scenario.left,
+  };
+}
+
+/**
+ * Deterministic side-balance pass. Every odd-indexed scenario is mirrored, so
+ * the good door lands on the left for roughly half of the pool and on the
+ * right for the other half. No position is ever reliably safer.
+ */
+function balance(list: Scenario[]): Scenario[] {
+  return list.map((scenario, index) => (index % 2 === 1 ? mirror(scenario) : scenario));
+}
+
+export const SCENARIOS: Scenario[] = balance(SCENARIOS_RAW);
 
 /** Outcomes injected into lucky rounds: guaranteed good news. */
 export const LUCKY_POOL: Outcome[] = [

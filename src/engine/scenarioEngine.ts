@@ -34,6 +34,18 @@ const RARITY_WEIGHT: Record<Rarity, number> = {
   legendary: 1,
 };
 
+/**
+ * Which difficulty ranks each round tier may draw from. Ranges are inclusive
+ * and expressed as `DIFFICULTY_RANK` values, so every tier keeps a wide enough
+ * pool to avoid repeats while still ramping up.
+ */
+const POOL_RANK_RANGE: Record<Difficulty, readonly [number, number]> = {
+  easy: [0, 1],
+  medium: [0, 2],
+  hard: [1, 3],
+  chaotic: [2, 3],
+};
+
 /** Difficulty tier expected for a given round number. */
 export function difficultyForRound(round: number): Difficulty {
   if (round <= 3) return 'easy';
@@ -48,13 +60,15 @@ export function outcomeQuality(outcome: Outcome): number {
 }
 
 /**
- * Rounds whose difficulty has no literal scenarios (chaotic) widen the pool by
- * one tier so the player still sees variety instead of an empty selection.
+ * Rounds narrow the pool to the difficulty tiers they are allowed to use.
+ * Falls back to the whole pool if a filter ever empties it.
  */
 export function eligiblePool(round: number, pool: Scenario[] = SCENARIOS): Scenario[] {
-  const target = DIFFICULTY_RANK[difficultyForRound(round)];
-  const minRank = Math.max(0, target - 1);
-  const narrowed = pool.filter((s) => DIFFICULTY_RANK[s.difficulty] >= minRank);
+  const [minRank, maxRank] = POOL_RANK_RANGE[difficultyForRound(round)];
+  const narrowed = pool.filter((s) => {
+    const rank = DIFFICULTY_RANK[s.difficulty];
+    return rank >= minRank && rank <= maxRank;
+  });
   return narrowed.length > 0 ? narrowed : pool;
 }
 
