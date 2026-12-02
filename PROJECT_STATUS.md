@@ -24,7 +24,7 @@ landed.
 
 ## Actual commit count
 
-13 (plus this documentation commit)
+15 (14 feature/docs commits + this final status record)
 
 ## Commit hashes
 
@@ -43,7 +43,8 @@ landed.
 | 11 | `c4ed013` | style: improve responsive layout and accessibility landmarks |
 | 12 | `d5d2eef` | feat: add ambient corridor backdrop |
 | 13 | `54bd661` | chore: add Vercel and GitHub Pages deployment config |
-| 14 | _this commit_ | docs: add README and finalise project status |
+| 14 | `500c5a8` | docs: add README and finalise project status |
+| 15 | _this commit_ | docs: record final verification results |
 
 Every commit was pushed immediately and verified with `git ls-remote origin main`
 against the local `HEAD`.
