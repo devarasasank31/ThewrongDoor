@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AchievementToast } from '../components/AchievementToast/AchievementToast';
+import { AmbientBackground } from '../components/AmbientBackground/AmbientBackground';
 import { MainMenu } from '../components/MainMenu/MainMenu';
 import { GamePage } from '../pages/GamePage';
 import { HomePage } from '../pages/HomePage';
@@ -181,6 +182,22 @@ describe('GamePage door selection', () => {
     expect(captured?.state.hintUsed).toBe(true);
     expect(screen.getAllByText(/instinct/i).length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /use one-time hint/i })).toBeNull();
+  });
+});
+
+describe('AmbientBackground', () => {
+  it('renders a decorative, non-interactive backdrop', () => {
+    const { container } = render(<AmbientBackground />);
+    const layer = container.firstElementChild as HTMLElement;
+
+    expect(layer).toHaveAttribute('aria-hidden', 'true');
+    expect(layer.className).toContain('pointer-events-none');
+    expect(layer.className).toContain('fixed inset-0');
+
+    // Dust motes are decorative spans; nothing focusable may live inside.
+    const focusable = layer.querySelectorAll('button, a, input, [tabindex]');
+    expect(focusable).toHaveLength(0);
+    expect(layer.querySelectorAll('span').length).toBeGreaterThan(10);
   });
 });
 

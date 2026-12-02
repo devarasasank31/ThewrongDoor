@@ -32,7 +32,7 @@ export function ScreenTransition({ activeKey, children }: ScreenTransitionProps)
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: reduce ? 0 : -18 }}
         transition={{ duration: reduce ? 0 : 0.32, ease: 'easeOut' }}
-        className="min-h-screen w-full outline-none"
+        className="relative z-10 min-h-screen w-full outline-none"
       >
         {children}
       </motion.div>

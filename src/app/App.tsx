@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { AchievementToast } from '../components/AchievementToast/AchievementToast';
+import { AmbientBackground } from '../components/AmbientBackground/AmbientBackground';
 import { ScreenTransition } from '../components/UI/ScreenTransition';
 import { useGame } from '../hooks/useGame';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -97,6 +98,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen">
+      <AmbientBackground />
+
       <ScreenTransition activeKey={view}>
         {view === 'home' && (
           <HomePage
