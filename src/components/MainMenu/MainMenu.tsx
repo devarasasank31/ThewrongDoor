@@ -47,7 +47,10 @@ export function MainMenu({
   });
 
   return (
-    <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center gap-8 px-4 py-12">
+    <main
+      className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center gap-8 px-4 py-12"
+      aria-label="Main menu"
+    >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <motion.div
           className="absolute left-[2%] top-[16%] hidden opacity-25 lg:block"
@@ -132,7 +135,7 @@ export function MainMenu({
           icon={<Award size={15} />}
         />
       </motion.dl>
-    </div>
+    </main>
   );
 }
 

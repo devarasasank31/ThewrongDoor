@@ -77,7 +77,11 @@ export function GamePage({ game, soundEnabled, onToggleSound, onAbandon }: GameP
           />
         )}
 
-        <div className="mx-auto grid w-full max-w-3xl grid-cols-2 items-start justify-items-center gap-4 sm:gap-10">
+        <div
+          className="mx-auto grid w-full max-w-3xl grid-cols-2 items-start justify-items-center gap-4 sm:gap-10"
+          role="group"
+          aria-label="Choose a door"
+        >
           <Door
             side="left"
             label={round.scenario.leftDoor}

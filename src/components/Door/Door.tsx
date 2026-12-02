@@ -76,6 +76,7 @@ export function Door({
       type="button"
       onClick={handleClick}
       disabled={disabled && !decorative}
+      aria-keyshortcuts={decorative ? undefined : 'ArrowLeft ArrowRight'}
       aria-label={
         decorative
           ? `${side} door decoration`
@@ -136,7 +137,7 @@ export function Door({
       {!(decorative && label === '') && (
         <div
           className={cn(
-            'w-full rounded-xl border px-3 py-2 text-center text-[0.8rem] leading-snug transition-colors duration-300',
+            'w-full rounded-xl border px-3 py-2.5 text-center text-sm leading-snug transition-colors duration-300 sm:text-[0.8rem]',
             hidden
               ? 'border-arcane-400/50 bg-arcane-500/15 text-arcane-200'
               : 'border-white/10 bg-night-800/80 text-slate-300 group-hover:border-gold-400/50 group-hover:text-gold-300',

@@ -66,7 +66,10 @@ export function GameOver({
   const common = mostCommonOutcome(lifetime);
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-10">
+    <main
+      className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-10"
+      aria-label="Run results"
+    >
       <motion.header
         initial={{ opacity: 0, y: reduce ? 0 : -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -196,7 +199,7 @@ export function GameOver({
           {SHARE_STATUS_COPY[shareStatus]}
         </p>
       )}
-    </div>
+    </main>
   );
 }
 
