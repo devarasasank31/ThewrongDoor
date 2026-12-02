@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { AchievementToast } from '../components/AchievementToast/AchievementToast';
 import { ScreenTransition } from '../components/UI/ScreenTransition';
 import { useGame } from '../hooks/useGame';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useSound } from '../hooks/useSound';
 import { ACHIEVEMENTS } from '../data/achievements';
-import { recordRun, loadStats, saveStats } from '../utils/storage';
+import { defaultStats, recordRun, sanitizeStats, STORAGE_KEY } from '../utils/storage';
 import type { AchievementUnlock, GameOverSummary, GameState, LifetimeStats } from '../types/game';
 import { HomePage } from '../pages/HomePage';
 import { GamePage } from '../pages/GamePage';
@@ -14,7 +15,11 @@ type View = 'home' | 'game' | 'results';
 
 export default function App() {
   const [view, setView] = useState<View>('home');
-  const [stats, setStats] = useState<LifetimeStats>(() => loadStats());
+  const [stats, setStats] = useLocalStorage<LifetimeStats>(
+    STORAGE_KEY,
+    defaultStats(),
+    sanitizeStats,
+  );
   const [summary, setSummary] = useState<GameOverSummary | null>(null);
   const [toasts, setToasts] = useState<AchievementUnlock[]>([]);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
@@ -24,10 +29,6 @@ export default function App() {
   const runUnlocksRef = useRef<AchievementUnlock[]>([]);
 
   const play = useSound(stats.soundEnabled);
-
-  useEffect(() => {
-    saveStats(stats);
-  }, [stats]);
 
   const handleUnlocks = useCallback(
     (unlocks: AchievementUnlock[]) => {
@@ -64,7 +65,7 @@ export default function App() {
       play(state.ending === 'eliminated' ? 'gameOver' : 'achievement');
       setView('results');
     },
-    [play],
+    [play, setStats],
   );
 
   const game = useGame({
@@ -88,7 +89,7 @@ export default function App() {
 
   const toggleSound = useCallback(() => {
     setStats((previous) => ({ ...previous, soundEnabled: !previous.soundEnabled }));
-  }, []);
+  }, [setStats]);
 
   const abandonRun = useCallback(() => {
     setView('home');
